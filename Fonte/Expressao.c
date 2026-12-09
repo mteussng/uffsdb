@@ -247,7 +247,7 @@ Lista *relacoes(Lista *l){
 
                 if (!ok1 || !ok2) {
                     printf("ERROR: invalid date in WHERE clause (expected format: YYYY-MM-DD).\n");
-                    val = 0;
+                    return NULL;
                 }
                 else if(!strcmp(oper2,">"))  val = (d1 > d2);
                 else if(!strcmp(oper2,">=")) val = (d1 >= d2);

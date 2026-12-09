@@ -1484,11 +1484,14 @@ Lista *handleTableOperation(inf_query *query, char tipo)
             if (query->tok)
             {
                 Lista *l = resArit(query->tok, currentTuple);
-                if (l)
-                {
-                    Lista *l2 = relacoes(l);
-                    satisfies = logPosfixa(l2);
-                }
+                if (!l)
+                    return NULL;
+
+                Lista *l2 = relacoes(l);
+                if (!l2)
+                    return NULL;
+
+                satisfies = logPosfixa(l2);
             }
             else
                 satisfies = 1;
